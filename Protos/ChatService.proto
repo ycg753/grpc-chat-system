@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+option csharp_namespace = "Chat.Grpc";
+
+package chat;
+
+message ConnectRequest {
+  string user_name = 1;
+}
+
+message ConnectResponse {
+  string client_id = 1;
+  string message = 2;
+  bool success = 3;
+}
+
+message DisconnectRequest {
+  string client_id = 1;
+}
+
+message DisconnectResponse {
+  bool success = 1;
+}
+
+message CreateRoomRequest {
+  string client_id = 1;
+  string room_name = 2;
+}
+
+message CreateRoomResponse {
+  bool success = 1;
+  string room_id = 2;
+  string message = 3;
+}
+
+message ListRoomsRequest {}
+
+message RoomInfo {
+  string room_id = 1;
+  string room_name = 2;
+  string owner_client_id = 3;
+}
+
+message ListRoomsResponse {
+  repeated RoomInfo rooms = 1;
+}
+
+message JoinRoomRequest {
+  string room_id = 1;
+  string client_id = 2;
+  string user_name = 3;
+  string content = 4;
+  bool is_system = 5;
+}
+
+message JoinRoomResponse {
+  string room_id = 1;
+  string client_id = 2;
+  string user_name = 3;
+  string content = 4;
+  int64 sent_time = 5;
+  bool is_system = 6;
+}
+
+service ChatService {
+  rpc Connect(ConnectRequest) returns (ConnectResponse);
+  rpc Disconnect(DisconnectRequest) returns (DisconnectResponse);
+
+  rpc CreateRoom(CreateRoomRequest) returns (CreateRoomResponse);
+  rpc ListRooms(ListRoomsRequest) returns (ListRoomsResponse);
+
+  rpc JoinRoom(stream JoinRoomRequest) returns (stream JoinRoomResponse);
+}
+
+
+
+
+
